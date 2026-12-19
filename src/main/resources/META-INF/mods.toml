@@ -12,7 +12,7 @@ description='''Client-side Vault loot target selector prototype for Minecraft 1.
 [[dependencies.vaulthunter]]
 modId="forge"
 mandatory=true
-versionRange="[61.2.6,)"
+versionRange="[61.2.5,)"
 ordering="NONE"
 side="BOTH"
 
