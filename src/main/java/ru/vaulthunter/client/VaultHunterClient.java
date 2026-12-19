@@ -27,7 +27,7 @@ public final class VaultHunterClient {
         }
 
         boolean menuKeyDown = GLFW.glfwGetKey(
-                mc.getWindow().getHandle(), GLFW.GLFW_KEY_RIGHT_SHIFT
+                GLFW.glfwGetCurrentContext(), GLFW.GLFW_KEY_RIGHT_SHIFT
         ) == GLFW.GLFW_PRESS;
 
         if (mc.screen == null && menuKeyDown && !wasMenuKeyDown) {
