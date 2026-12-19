@@ -14,13 +14,25 @@ public final class VaultHunterClient {
 
     private VaultHunterClient() {}
 
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.level == null || mc.screen != null) return;
+    public static void register() {
+        TickEvent.ClientTickEvent.Post.BUS.addListener(event -> onClientTick());
+    }
 
-        boolean menuKeyDown = GLFW.glfwGetKey(mc.getWindow().getWindow(), GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
-        if (menuKeyDown && !wasMenuKeyDown) mc.setScreen(new VaultHunterScreen());
+    private static void onClientTick() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) {
+            wasMenuKeyDown = false;
+            vaultInSight = false;
+            return;
+        }
+
+        boolean menuKeyDown = GLFW.glfwGetKey(
+                mc.getWindow().getHandle(), GLFW.GLFW_KEY_RIGHT_SHIFT
+        ) == GLFW.GLFW_PRESS;
+
+        if (mc.screen == null && menuKeyDown && !wasMenuKeyDown) {
+            mc.setScreen(new VaultHunterScreen());
+        }
         wasMenuKeyDown = menuKeyDown;
 
         HitResult hit = mc.hitResult;
@@ -31,5 +43,7 @@ public final class VaultHunterClient {
         }
     }
 
-    public static boolean isVaultInSight() { return vaultInSight; }
+    public static boolean isVaultInSight() {
+        return vaultInSight;
+    }
 }
