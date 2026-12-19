@@ -31,7 +31,7 @@ minecraft {
 repositories { mavenCentral() }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.21.11-61.2.6'
+    minecraft 'net.minecraftforge:forge:1.21.11-61.2.5'
 }
 
 tasks.withType(JavaCompile).configureEach {
