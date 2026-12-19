@@ -1,37 +1,35 @@
 plugins {
-    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.29,8.0)'
 }
 
 group = 'ru.vaulthunter'
 version = '0.1.0'
+base.archivesName = 'VaultHunter'
 
-base { archivesName = 'VaultHunter' }
-
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
-}
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 minecraft {
     mappings channel: 'official', version: '1.21.11'
-    copyIdeResources = true
     runs {
-        client {
-            workingDirectory project.file('run')
-            property 'forge.logging.console.level', 'debug'
-            mods { vaulthunter { source sourceSets.main } }
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            systemProperty 'forge.logging.console.level', 'debug'
         }
-        server {
-            workingDirectory project.file('run-server')
-            property 'forge.logging.console.level', 'debug'
-            mods { vaulthunter { source sourceSets.main } }
-        }
+        client {}
+        server { args '--nogui' }
     }
 }
 
-repositories { mavenCentral() }
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.21.11-61.2.5'
+    implementation minecraft.dependency('net.minecraftforge:forge:1.21.11-61.2.5')
 }
 
 tasks.withType(JavaCompile).configureEach {
